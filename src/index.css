@@ -5,12 +5,23 @@
   html {
     scroll-behavior: smooth;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    scroll-padding-top: 6.5rem;
   }
 
   body {
     background-color: #043927;
     color: #f8fafc;
     overflow-x: hidden;
+  }
+
+  body ::selection {
+    background: rgba(212, 175, 55, 0.95);
+    color: #1a1a1a;
+  }
+
+  :focus-visible {
+    outline: 2px solid #d4af37;
+    outline-offset: 2px;
   }
 
   h1, h2, h3, .font-editorial-serif {

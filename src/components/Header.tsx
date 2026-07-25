@@ -57,10 +57,15 @@ export const Header: React.FC<HeaderProps> = ({ onOpenVoteModal }) => {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
       {/* Main Glass Navigation Bar */}
-      <div
+      <motion.div
+        animate={{
+          scale: isScrolled ? 0.992 : 1,
+          y: isScrolled ? 0 : 0,
+        }}
+        transition={{ duration: 0.25, ease: 'easeOut' }}
         className={`transition-all duration-300 ${
           isScrolled
-            ? 'bg-[#043927]/95 backdrop-blur-md shadow-2xl py-3 border-b border-[#D4AF37]/30'
+            ? 'bg-[#043927]/95 backdrop-blur-md shadow-2xl py-2.5 border-b border-[#D4AF37]/30'
             : 'bg-[#043927]/85 backdrop-blur-sm py-4 border-b border-[#D4AF37]/20'
         }`}
       >
@@ -148,7 +153,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenVoteModal }) => {
           <div className="hidden sm:flex items-center space-x-3">
             <button
               onClick={onOpenVoteModal}
-              className="bg-[#D4AF37] text-[#1A1A1A] px-6 py-2.5 text-[11px] font-extrabold uppercase tracking-widest hover:bg-amber-300 transition-all shadow-lg hover:scale-105 flex items-center space-x-2"
+              className="relative overflow-hidden bg-[#D4AF37] text-[#1A1A1A] px-6 py-2.5 text-[11px] font-extrabold uppercase tracking-widest hover:bg-amber-300 transition-all shadow-lg hover:scale-[1.03] flex items-center space-x-2"
             >
               <Vote className="w-4 h-4 text-[#1A1A1A]" />
               <span>Vote for Bishop</span>
@@ -159,21 +164,43 @@ export const Header: React.FC<HeaderProps> = ({ onOpenVoteModal }) => {
           <div className="flex lg:hidden items-center space-x-2">
             <button
               onClick={onOpenVoteModal}
-              className="sm:hidden px-3 py-1.5 bg-[#D4AF37] text-[#1A1A1A] font-bold text-xs uppercase tracking-wider flex items-center space-x-1"
+              className="sm:hidden px-3 py-1.5 bg-[#D4AF37] text-[#1A1A1A] font-bold text-xs uppercase tracking-wider flex items-center space-x-1 shadow-lg transition-transform hover:scale-[1.02]"
             >
               <Vote className="w-3.5 h-3.5" />
               <span>Vote</span>
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 bg-[#1A1A1A] text-[#D4AF37] hover:text-white border border-[#D4AF37]/30 focus:outline-none"
+              className="p-2 bg-[#1A1A1A] text-[#D4AF37] hover:text-white border border-[#D4AF37]/30 focus:outline-none transition-transform hover:scale-[1.03]"
               aria-label="Toggle Navigation Menu"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              <AnimatePresence mode="wait" initial={false}>
+                {mobileMenuOpen ? (
+                  <motion.div
+                    key="close"
+                    initial={{ rotate: -90, opacity: 0 }}
+                    animate={{ rotate: 0, opacity: 1 }}
+                    exit={{ rotate: 90, opacity: 0 }}
+                    transition={{ duration: 0.18 }}
+                  >
+                    <X className="w-6 h-6" />
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="menu"
+                    initial={{ rotate: 90, opacity: 0 }}
+                    animate={{ rotate: 0, opacity: 1 }}
+                    exit={{ rotate: -90, opacity: 0 }}
+                    transition={{ duration: 0.18 }}
+                  >
+                    <Menu className="w-6 h-6" />
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </button>
           </div>
         </div>
-      </div>
+      </motion.div>
 
       {/* Mobile Drawer Menu */}
       <AnimatePresence>
@@ -211,9 +238,9 @@ export const Header: React.FC<HeaderProps> = ({ onOpenVoteModal }) => {
                       e.preventDefault();
                       handleNavClick(link.href);
                     }}
-                    className={`flex items-center justify-between px-4 py-3 text-xs uppercase tracking-widest font-medium transition-colors ${
+                    className={`flex items-center justify-between px-4 py-3 text-xs uppercase tracking-widest font-medium transition-all duration-200 ${
                       activeSection === link.id
-                        ? 'bg-[#1A1A1A] text-[#D4AF37] border-l-2 border-[#D4AF37] font-bold'
+                        ? 'bg-[#1A1A1A] text-[#D4AF37] border-l-2 border-[#D4AF37] font-bold shadow-inner'
                         : 'text-white/80 hover:bg-[#1A1A1A]/50 hover:text-[#D4AF37]'
                     }`}
                   >

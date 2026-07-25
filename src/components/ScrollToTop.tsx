@@ -36,7 +36,7 @@ export const ScrollToTop: React.FC = () => {
           whileHover={{ scale: 1.1, y: -2 }}
           whileTap={{ scale: 0.95 }}
           aria-label="Back to top"
-          className="fixed bottom-24 right-6 z-40 w-12 h-12 bg-[#1A1A1A] text-[#D4AF37] border-2 border-[#D4AF37]/70 rounded-full shadow-2xl flex items-center justify-center hover:bg-[#D4AF37] hover:text-[#1A1A1A] transition-colors duration-300 group"
+          className="fixed bottom-24 right-6 z-40 w-12 h-12 bg-[#1A1A1A]/90 text-[#D4AF37] border border-[#D4AF37]/70 rounded-full shadow-2xl flex items-center justify-center hover:bg-[#D4AF37] hover:text-[#1A1A1A] transition-colors duration-300 group backdrop-blur-md"
         >
           <ChevronUp className="w-6 h-6 transition-transform duration-300 group-hover:-translate-y-0.5" />
           <span className="sr-only">Back to top</span>

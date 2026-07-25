@@ -1,16 +1,68 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Image, Maximize2, X, Download, Share2, Calendar, Tag, Sparkles } from 'lucide-react';
+import { Maximize2, X, Download, Calendar, Tag, ChevronLeft, ChevronRight } from 'lucide-react';
 import { GALLERY_ITEMS, ASSETS } from '../data/campaignData';
 import { GalleryItem } from '../types';
 
 export const Gallery: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [activeLightboxItem, setActiveLightboxItem] = useState<GalleryItem | null>(null);
+  const [loadedImages, setLoadedImages] = useState<Record<string, boolean>>({});
 
   const filteredItems = selectedCategory === 'all'
     ? GALLERY_ITEMS
     : GALLERY_ITEMS.filter((item) => item.category === selectedCategory);
+
+  const activeLightboxIndex = useMemo(
+    () => filteredItems.findIndex((item) => item.id === activeLightboxItem?.id),
+    [activeLightboxItem?.id, filteredItems],
+  );
+
+  const openItemAt = (index: number) => {
+    const item = filteredItems[index];
+    if (item) {
+      setActiveLightboxItem(item);
+    }
+  };
+
+  const goToNextItem = () => {
+    if (!filteredItems.length) {
+      return;
+    }
+
+    openItemAt((activeLightboxIndex + 1 + filteredItems.length) % filteredItems.length);
+  };
+
+  const goToPreviousItem = () => {
+    if (!filteredItems.length) {
+      return;
+    }
+
+    openItemAt((activeLightboxIndex - 1 + filteredItems.length) % filteredItems.length);
+  };
+
+  useEffect(() => {
+    if (!activeLightboxItem) {
+      return undefined;
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setActiveLightboxItem(null);
+      }
+
+      if (event.key === 'ArrowRight') {
+        goToNextItem();
+      }
+
+      if (event.key === 'ArrowLeft') {
+        goToPreviousItem();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeLightboxItem, activeLightboxIndex, filteredItems.length]);
 
   const categories = [
     { id: 'all', label: 'All Photos' },
@@ -19,6 +71,13 @@ export const Gallery: React.FC = () => {
     { id: 'campaign', label: 'Campaign Trail' },
     { id: 'community', label: 'Community Impact' },
   ];
+
+  useEffect(() => {
+    filteredItems.forEach((item) => {
+      const preloader = new Image();
+      preloader.src = item.imageUrl;
+    });
+  }, [filteredItems]);
 
   return (
     <section
@@ -88,18 +147,23 @@ export const Gallery: React.FC = () => {
               <motion.div
                 layout
                 key={item.id}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, scale: 0.92, y: 12 }}
+                whileInView={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ duration: 0.4 }}
-                className="group relative bg-[#1A1A1A] border border-[#D4AF37]/30 hover:border-[#D4AF37] cursor-pointer aspect-[4/3] overflow-hidden transition-colors"
+                className="group relative bg-[#1A1A1A] border border-[#D4AF37]/30 hover:border-[#D4AF37] cursor-pointer aspect-[4/3] overflow-hidden transition-all duration-300"
                 onClick={() => setActiveLightboxItem(item)}
               >
+                <div className={`absolute inset-0 bg-[linear-gradient(120deg,rgba(255,255,255,0.04),rgba(212,175,55,0.08),rgba(255,255,255,0.04))] transition-opacity duration-300 ${loadedImages[item.id] ? 'opacity-0' : 'opacity-70 animate-pulse'}`} />
                 <img
                   src={item.imageUrl}
                   alt={item.title}
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                  onLoad={() => setLoadedImages((current) => ({ ...current, [item.id]: true }))}
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-100"
                 />
 
                 {/* Dark Gradient Overlay on Hover */}
@@ -137,7 +201,24 @@ export const Gallery: React.FC = () => {
       {/* Lightbox Modal */}
       <AnimatePresence>
         {activeLightboxItem && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#043927]/95 backdrop-blur-md">
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#043927]/95 backdrop-blur-md"
+            onTouchStart={(event) => {
+              const touch = event.touches[0];
+              (event.currentTarget as HTMLDivElement).dataset.startX = String(touch.clientX);
+            }}
+            onTouchEnd={(event) => {
+              const startX = Number((event.currentTarget as HTMLDivElement).dataset.startX || '0');
+              const endX = event.changedTouches[0]?.clientX ?? startX;
+              const delta = endX - startX;
+
+              if (delta > 40) {
+                goToPreviousItem();
+              } else if (delta < -40) {
+                goToNextItem();
+              }
+            }}
+          >
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -147,9 +228,26 @@ export const Gallery: React.FC = () => {
               {/* Close Button */}
               <button
                 onClick={() => setActiveLightboxItem(null)}
-                className="absolute top-4 right-4 z-20 p-2 bg-[#043927] text-[#D4AF37] hover:text-white border border-[#D4AF37]"
+                className="absolute top-4 right-4 z-20 p-2 bg-[#043927] text-[#D4AF37] hover:text-white border border-[#D4AF37] transition-transform hover:scale-105"
+                aria-label="Close image viewer"
               >
                 <X className="w-5 h-5" />
+              </button>
+
+              <button
+                onClick={goToPreviousItem}
+                className="absolute left-4 top-1/2 z-20 -translate-y-1/2 rounded-full border border-[#D4AF37]/70 bg-[#043927]/90 p-2 text-[#D4AF37] transition-all hover:bg-[#D4AF37] hover:text-[#1A1A1A]"
+                aria-label="Previous image"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+
+              <button
+                onClick={goToNextItem}
+                className="absolute right-16 top-1/2 z-20 -translate-y-1/2 rounded-full border border-[#D4AF37]/70 bg-[#043927]/90 p-2 text-[#D4AF37] transition-all hover:bg-[#D4AF37] hover:text-[#1A1A1A]"
+                aria-label="Next image"
+              >
+                <ChevronRight className="h-5 w-5" />
               </button>
 
               {/* Left Image Display */}
@@ -158,7 +256,10 @@ export const Gallery: React.FC = () => {
                   src={activeLightboxItem.imageUrl}
                   alt={activeLightboxItem.title}
                   referrerPolicy="no-referrer"
-                  className="max-h-[70vh] w-auto object-contain"
+                  loading="eager"
+                  decoding="async"
+                  className="max-h-[70vh] w-auto object-contain transition-opacity duration-300 opacity-100"
+                  onLoad={() => setLoadedImages((current) => ({ ...current, [activeLightboxItem.id]: true }))}
                 />
               </div>
 
@@ -189,7 +290,7 @@ export const Gallery: React.FC = () => {
                     download={`IkejaClub_Campaign_${activeLightboxItem.id}.jpg`}
                     target="_blank"
                     rel="noreferrer"
-                    className="w-full py-3 bg-[#D4AF37] text-[#1A1A1A] font-bold text-xs uppercase tracking-wider flex items-center justify-center space-x-2 hover:bg-amber-300 transition-colors"
+                    className="w-full py-3 bg-[#D4AF37] text-[#1A1A1A] font-bold text-xs uppercase tracking-wider flex items-center justify-center space-x-2 hover:bg-amber-300 transition-all duration-200 hover:scale-[1.01]"
                   >
                     <Download className="w-4 h-4" />
                     <span>Download Image</span>

@@ -6,6 +6,7 @@ import {defineConfig} from 'vite';
 export default defineConfig(() => {
   const siteUrl = process.env.VITE_SITE_URL
     ?? (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000');
+  const normalizedSiteUrl = siteUrl.replace(/\/$/, '');
 
   return {
     plugins: [
@@ -15,6 +16,22 @@ export default defineConfig(() => {
         name: 'html-site-url',
         transformIndexHtml(html) {
           return html.replaceAll('__SITE_URL__', siteUrl);
+        },
+      },
+      {
+        name: 'seo-static-assets',
+        generateBundle() {
+          this.emitFile({
+            type: 'asset',
+            fileName: 'robots.txt',
+            source: `User-agent: *\nAllow: /\nSitemap: ${normalizedSiteUrl}/sitemap.xml\n`,
+          });
+
+          this.emitFile({
+            type: 'asset',
+            fileName: 'sitemap.xml',
+            source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${normalizedSiteUrl}/</loc>\n    <lastmod>${new Date().toISOString().slice(0, 10)}</lastmod>\n  </url>\n</urlset>\n`,
+          });
         },
       },
     ],

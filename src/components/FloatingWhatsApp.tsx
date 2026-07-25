@@ -27,6 +27,7 @@ export const FloatingWhatsApp: React.FC = () => {
       <div className="relative flex items-center justify-center w-14 h-14 bg-[#25D366] text-white rounded-full shadow-2xl border-2 border-[#D4AF37] hover:shadow-[#25D366]/40 transition-all duration-300">
         {/* Animated Ripple / Ping Ring */}
         <span className="absolute -inset-1 rounded-full bg-[#25D366] opacity-40 animate-ping pointer-events-none" />
+        <span className="absolute inset-0 rounded-full ring-1 ring-white/30" />
 
         {/* WhatsApp Icon */}
         <svg

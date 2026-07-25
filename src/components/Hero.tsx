@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Award, Sparkles, GlassWater, Users, Vote, ChevronDown, BookOpen, ShieldCheck } from 'lucide-react';
 import { ASSETS, CANDIDATE_INFO, ACHIEVEMENTS } from '../data/campaignData';
+import { ElectionCountdown } from './CampaignTools';
 
 interface HeroProps {
   onOpenVoteModal: () => void;
@@ -9,6 +10,9 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({ onOpenVoteModal, onOpenManifestoModal }) => {
+  const electionCountdownTarget =
+    (import.meta.env.VITE_ELECTION_DATE as string | undefined) ?? '2026-08-26T09:00:00+01:00';
+
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
@@ -85,6 +89,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenVoteModal, onOpenManifestoModa
                 "Building Connections. Creating Memorable Experiences. Strengthening Our Community."
               </blockquote>
             </motion.div>
+
+            <ElectionCountdown targetDate={electionCountdownTarget} />
 
             {/* Three Refined Call-To-Action Buttons */}
             <motion.div
