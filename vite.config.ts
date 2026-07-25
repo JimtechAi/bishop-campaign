@@ -5,7 +5,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   const siteUrl = process.env.VITE_SITE_URL
-    ?? (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'https://bishopforikejaclub.com');
+    ?? (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'https://bishop-campaign.vercel.app');
   const normalizedSiteUrl = siteUrl.replace(/\/$/, '');
 
   return {

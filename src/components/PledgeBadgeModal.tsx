@@ -24,7 +24,7 @@ export const PledgeBadgeModal: React.FC<PledgeBadgeModalProps> = ({ pledgeData, 
 
   const handleShareWhatsApp = () => {
     const text = encodeURIComponent(
-      `I just pledged my vote for Engr. Tolulope Oredope (Bishop) for Social Secretary of Ikeja Club 1966! Join me in building connections and strengthening our community: https://bishopforikejaclub.com`
+      `I just pledged my vote for Engr. Tolulope Oredope (Bishop) for Social Secretary of Ikeja Club 1966! Join me in building connections and strengthening our community: https://bishop-campaign.vercel.app`
     );
     window.open(`https://wa.me/?text=${text}`, '_blank');
   };
