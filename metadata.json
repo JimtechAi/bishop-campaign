@@ -1,0 +1,6 @@
+{
+  "name": "Engr. Tolulope Oredope (Bishop) Campaign Website",
+  "description": "Official campaign website for Engr. Tolulope Oredope (Bishop), Candidate for Social Secretary of Ikeja Club 1966.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
