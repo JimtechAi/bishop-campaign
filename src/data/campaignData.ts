@@ -1,23 +1,14 @@
 import { Pillar, Testimonial, GalleryItem, Milestone, FAQItem } from '../types';
 
-import aboutPortrait from '../assets/images/about_image_1784927092848.jpg';
-import backgroundImage from '../assets/images/background_image_1784927109917.jpg';
-import bishopPortrait from '../assets/images/bishop_portrait_1784923760885.jpg';
-import campaignLogo from '../assets/images/campaign_logo_1784927060405.jpg';
-import clubGalaEvent from '../assets/images/club_gala_event_1784923790283.jpg';
-import heroPortrait from '../assets/images/hero_portrait_1784927041038.jpg';
-import ikejaClubCrest from '../assets/images/ikeja_club_crest_1784923747693.jpg';
-import ikejaClubLogo from '../assets/images/ikeja_club_logo_1784927077520.jpg';
-
 export const ASSETS = {
-  heroPortrait,
-  bishopPortrait,
-  heroBg: backgroundImage,
-  campaignLogo,
-  ikejaCrest: ikejaClubCrest,
-  ikejaLogo: ikejaClubLogo,
-  aboutPortrait,
-  clubGala: clubGalaEvent,
+  heroPortrait: '/hero-image.webp',
+  bishopPortrait: '/bishop-portrait.webp',
+  heroBg: '/background-image.webp',
+  campaignLogo: '/campaign-logo.webp',
+  ikejaCrest: '/ikeja-club-logo.webp',
+  ikejaLogo: '/ikeja-club-logo.webp',
+  aboutPortrait: '/about-bishop.webp',
+  clubGala: '/gallery-01.webp',
   gallery01: '/gallery-01.webp',
   gallery02: '/gallery-02.webp',
   gallery03: '/gallery-03.webp',

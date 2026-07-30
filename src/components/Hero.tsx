@@ -149,7 +149,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenVoteModal, onOpenManifestoModa
             >
               <div className="relative overflow-hidden aspect-[4/5] sm:h-[600px] lg:h-[650px] bg-[#043927] group border border-[#D4AF37]/40">
                 <img
-                  src={ASSETS.bishopPortrait}
+                  src={ASSETS.heroPortrait}
                   alt="Engr. Tolulope Oredope (Bishop)"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700 filter contrast-[1.05]"
