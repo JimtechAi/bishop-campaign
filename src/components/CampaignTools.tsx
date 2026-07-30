@@ -278,7 +278,7 @@ export const CampaignQuickActions: React.FC = () => {
   const phoneUrl = `tel:${CANDIDATE_INFO.contact.phone.replace(/\s+/g, '')}`;
   const mapsUrl = 'https://maps.google.com/?q=Ikeja+Club+Lagos';
   const emailUrl = `mailto:?subject=${encodeURIComponent('Campaign Office Enquiry - Engr. Tolulope Oredope (Bishop)')}&body=${encodeURIComponent('Hello Campaign Office,\n\nI would like to get in touch regarding the campaign.')}`;
-  const flyerUrl = '/images/social-preview.webp';
+  const flyerUrl = '/social-preview.webp';
   const vCardUrl = '/engr-tolulope-oredope-bishop.vcf';
 
   const actions: QuickAction[] = [
