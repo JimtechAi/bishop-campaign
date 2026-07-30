@@ -1,13 +1,33 @@
 import { Pillar, Testimonial, GalleryItem, Milestone, FAQItem } from '../types';
 
+import aboutPortrait from '../assets/images/about_image_1784927092848.jpg';
+import backgroundImage from '../assets/images/background_image_1784927109917.jpg';
+import bishopPortrait from '../assets/images/bishop_portrait_1784923760885.jpg';
+import campaignLogo from '../assets/images/campaign_logo_1784927060405.jpg';
+import clubGalaEvent from '../assets/images/club_gala_event_1784923790283.jpg';
+import heroPortrait from '../assets/images/hero_portrait_1784927041038.jpg';
+import ikejaClubCrest from '../assets/images/ikeja_club_crest_1784923747693.jpg';
+import ikejaClubLogo from '../assets/images/ikeja_club_logo_1784927077520.jpg';
+
 export const ASSETS = {
-  heroPortrait: '/hero-image.webp',
-  bishopPortrait: '/bishop-portrait.webp',
-  heroBg: '/background-image.webp',
-  campaignLogo: '/campaign-logo.webp',
-  ikejaCrest: '/ikeja-club-logo.webp',
-  aboutPortrait: '/about-bishop.webp',
-  clubGala: '/gallery-01.webp',
+  heroPortrait,
+  bishopPortrait,
+  heroBg: backgroundImage,
+  campaignLogo,
+  ikejaCrest: ikejaClubCrest,
+  ikejaLogo: ikejaClubLogo,
+  aboutPortrait,
+  clubGala: clubGalaEvent,
+  gallery01: '/gallery-01.webp',
+  gallery02: '/gallery-02.webp',
+  gallery03: '/gallery-03.webp',
+  gallery04: '/gallery-04.webp',
+  gallery05: '/gallery5.webp',
+  gallery06: '/gallery6.webp',
+  gallery07: '/gallery7.webp',
+  gallery08: '/gallery8.webp',
+  gallery09: '/gallery9.webp',
+  gallery10: '/gallery10.webp',
 };
 
 export const CANDIDATE_INFO = {
@@ -228,7 +248,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Ikeja Club 1966 Gala Night',
     category: 'club_events',
     categoryLabel: 'Club Events',
-    imageUrl: ASSETS.aboutPortrait,
+    imageUrl: ASSETS.gallery01,
     date: 'December 2025',
     description: 'Members celebrating during the annual End of Year President’s Ball in GRA Ikeja.',
   },
@@ -237,16 +257,16 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Executive Fellowship Lounge',
     category: 'fellowship',
     categoryLabel: 'Fellowship & Lounges',
-    imageUrl: ASSETS.heroBg,
+    imageUrl: ASSETS.gallery02,
     date: 'November 2025',
     description: 'Warm evening networking and camaraderie inside the newly upgraded Ikeja Club VIP Lounge.',
   },
   {
     id: 'g3',
-    title: 'Engr. Tolulope Oredope (Bishop) in Leadership Session',
+    title: 'Candidate Town Hall Engagement',
     category: 'campaign',
     categoryLabel: 'Campaign Trail',
-    imageUrl: ASSETS.bishopPortrait,
+    imageUrl: ASSETS.gallery03,
     date: 'January 2026',
     description: 'Engr. Tolulope Oredope engaging members during the candidate town hall meeting.',
   },
@@ -255,7 +275,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Senior Members Highlife & Vintage Night',
     category: 'club_events',
     categoryLabel: 'Club Events',
-    imageUrl: ASSETS.aboutPortrait,
+    imageUrl: ASSETS.gallery04,
     date: 'October 2025',
     description: 'Celebrating club traditions with classic live highlife music and traditional cuisine.',
   },
@@ -264,7 +284,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Community Outreach & Youth Sports Tournament',
     category: 'community',
     categoryLabel: 'Community Impact',
-    imageUrl: ASSETS.heroBg,
+    imageUrl: ASSETS.gallery05,
     date: 'August 2025',
     description: 'Ikeja Club youth sports tournament organized to foster community bonding and athletic spirit.',
   },
@@ -273,9 +293,45 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Sectional Chairman Consultation Meeting',
     category: 'campaign',
     categoryLabel: 'Campaign Trail',
-    imageUrl: ASSETS.bishopPortrait,
+    imageUrl: ASSETS.gallery06,
     date: 'February 2026',
     description: 'Bishop consulting with sports and social sub-committee leads to align campaign pillars.',
+  },
+  {
+    id: 'g7',
+    title: 'Club Fellowship Networking Moment',
+    category: 'fellowship',
+    categoryLabel: 'Fellowship & Lounges',
+    imageUrl: ASSETS.gallery07,
+    date: 'September 2025',
+    description: 'Members connecting over shared values and lively conversations in an evening fellowship session.',
+  },
+  {
+    id: 'g8',
+    title: 'Campaign Strategy Meet-Up',
+    category: 'campaign',
+    categoryLabel: 'Campaign Trail',
+    imageUrl: ASSETS.gallery08,
+    date: 'March 2026',
+    description: 'Campaign volunteers and members aligning on next steps for a high-participation election day.',
+  },
+  {
+    id: 'g9',
+    title: 'Family & Community Celebration',
+    category: 'community',
+    categoryLabel: 'Community Impact',
+    imageUrl: ASSETS.gallery09,
+    date: 'July 2025',
+    description: 'A family-focused social day that strengthened intergenerational ties within the club community.',
+  },
+  {
+    id: 'g10',
+    title: 'Post-Event Appreciation Session',
+    category: 'club_events',
+    categoryLabel: 'Club Events',
+    imageUrl: ASSETS.gallery10,
+    date: 'April 2026',
+    description: 'A celebratory wrap-up moment recognizing volunteers, section leads, and supporting members.',
   },
 ];
 

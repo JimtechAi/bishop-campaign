@@ -12,6 +12,33 @@
     background-color: #043927;
     color: #f8fafc;
     overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(212, 175, 55, 0.16), transparent 34%),
+      radial-gradient(circle at 82% 8%, rgba(255, 255, 255, 0.08), transparent 30%),
+      linear-gradient(160deg, #043927 0%, #022e1f 44%, #011a12 100%);
+    background-attachment: fixed;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(115deg, rgba(255, 255, 255, 0.04), transparent 35%, rgba(212, 175, 55, 0.05) 70%, transparent);
+    mix-blend-mode: soft-light;
+    z-index: -2;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 0.8px, transparent 0.8px);
+    background-size: 3px 3px;
+    opacity: 0.08;
+    z-index: -1;
   }
 
   body ::selection {

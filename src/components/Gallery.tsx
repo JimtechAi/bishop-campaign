@@ -143,15 +143,15 @@ export const Gallery: React.FC = () => {
         {/* Gallery Grid */}
         <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           <AnimatePresence>
-            {filteredItems.map((item) => (
+            {filteredItems.map((item, index) => (
               <motion.div
                 layout
                 key={item.id}
                 initial={{ opacity: 0, scale: 0.92, y: 12 }}
                 whileInView={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.4 }}
-                className="group relative bg-[#1A1A1A] border border-[#D4AF37]/30 hover:border-[#D4AF37] cursor-pointer aspect-[4/3] overflow-hidden transition-all duration-300"
+                transition={{ duration: 0.42, delay: index * 0.035 }}
+                className="group relative bg-[#1A1A1A] border border-[#D4AF37]/30 hover:border-[#D4AF37] cursor-pointer aspect-[4/3] overflow-hidden transition-all duration-300 hover:shadow-[0_24px_60px_-32px_rgba(212,175,55,0.6)]"
                 onClick={() => setActiveLightboxItem(item)}
               >
                 <div className={`absolute inset-0 bg-[linear-gradient(120deg,rgba(255,255,255,0.04),rgba(212,175,55,0.08),rgba(255,255,255,0.04))] transition-opacity duration-300 ${loadedImages[item.id] ? 'opacity-0' : 'opacity-70 animate-pulse'}`} />
@@ -159,12 +159,14 @@ export const Gallery: React.FC = () => {
                   src={item.imageUrl}
                   alt={item.title}
                   referrerPolicy="no-referrer"
-                  loading="eager"
-                  fetchPriority="high"
+                  loading={index < 3 ? 'eager' : 'lazy'}
+                  fetchPriority={index < 3 ? 'high' : 'auto'}
                   decoding="async"
                   onLoad={() => setLoadedImages((current) => ({ ...current, [item.id]: true }))}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-100"
                 />
+
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/65 via-black/30 to-transparent" />
 
                 {/* Dark Gradient Overlay on Hover */}
                 <div className="absolute inset-0 bg-[#043927]/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-6 flex flex-col justify-end border-t border-[#D4AF37]">
