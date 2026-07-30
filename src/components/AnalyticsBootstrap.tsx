@@ -31,8 +31,8 @@ export const AnalyticsBootstrap = () => {
       document.head.append(script);
 
       window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        window.dataLayer?.push(arguments as unknown[]);
+      function gtag(...args: unknown[]) {
+        window.dataLayer?.push(args);
       }
 
       gtag('js', new Date());

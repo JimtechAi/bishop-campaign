@@ -20,6 +20,14 @@ import { CANDIDATE_INFO } from '../data/campaignData';
 
 type ShareChannel = 'whatsapp' | 'facebook' | 'linkedin' | 'x' | 'telegram';
 
+type QuickAction = {
+  label: string;
+  icon: React.ComponentType<{ className?: string }>;
+  href: string;
+  external: boolean;
+  download?: boolean;
+};
+
 const formatShareUrl = (channel: ShareChannel, pageUrl: string, title: string, description: string) => {
   const encodedUrl = encodeURIComponent(pageUrl);
   const encodedTitle = encodeURIComponent(title);
@@ -273,7 +281,7 @@ export const CampaignQuickActions: React.FC = () => {
   const flyerUrl = '/images/social-preview.webp';
   const vCardUrl = '/engr-tolulope-oredope-bishop.vcf';
 
-  const actions = [
+  const actions: QuickAction[] = [
     {
       label: 'WhatsApp Campaign Office',
       icon: MessageCircle,
@@ -312,7 +320,7 @@ export const CampaignQuickActions: React.FC = () => {
       external: false,
       download: true,
     },
-  ] as const;
+  ];
 
   return (
     <div className="fixed bottom-6 right-4 z-50 flex flex-col items-end gap-3 sm:right-6">
