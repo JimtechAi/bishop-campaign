@@ -35,7 +35,7 @@ const formatShareUrl = (channel: ShareChannel, pageUrl: string, title: string, d
 
   switch (channel) {
     case 'whatsapp':
-      return `https://wa.me/?text=${encodeURIComponent(`${title}\n${description}\n${pageUrl}`)}`;
+      return `https://api.whatsapp.com/send?text=${encodeURIComponent(`${pageUrl}\n\n${title}\n${description}`)}`;
     case 'facebook':
       return `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
     case 'linkedin':
@@ -131,7 +131,8 @@ export const CampaignShareDock: React.FC = () => {
   const [copyState, setCopyState] = useState<'idle' | 'copied'>('idle');
 
   useEffect(() => {
-    setPageUrl(window.location.href);
+    // Use a stable canonical URL so social preview crawlers always read the homepage metadata.
+    setPageUrl(`${window.location.origin}/`);
     setNativeShareAvailable(typeof navigator !== 'undefined' && typeof navigator.share === 'function');
   }, []);
 
